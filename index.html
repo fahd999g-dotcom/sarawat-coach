@@ -14,7 +14,7 @@
   --good:#1D7A4C;--good-soft:#E0F2E8;--warn:#A86E12;--warn-soft:#FAEFD9;--bad:#B0362E;--bad-soft:#F7E1DE;
   --c-math:#2F62C8;--c-math-soft:#E3EBFA;--c-physics:#7247C4;--c-physics-soft:#EEE7FA;--c-chemistry:#B8601A;--c-chemistry-soft:#FBEBDD;--c-biology:#23875A;--c-biology-soft:#E0F2E8;--on-sc:#FFFFFF;
   --font-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--font-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;--r:10px;color-scheme:light}
-@media (prefers-color-scheme: dark){:root{
+@media (max-width:0px){:root{
   --bg:#0F1614;--surface:#17211E;--sunk:#1E2A27;--ink:#E5ECE9;--muted:#9AABA5;--line:#2B3A36;
   --accent:#5FB89C;--accent-ink:#0B1311;--accent-soft:#1D3530;--mark:#E0AE52;
   --good:#5CC48E;--good-soft:#173527;--warn:#E3AE55;--warn-soft:#3A2D14;--bad:#EE8277;--bad-soft:#3D1D1A;
@@ -117,6 +117,27 @@ button,input,select{font:inherit;color:inherit}
 .lh-gate{grid-row:1/-1;display:grid;place-items:center;padding:24px;overflow:auto}
 .lh-gate form{max-width:440px;width:100%;display:grid;gap:14px;text-align:center}
 .lh-gate input{text-align:center;letter-spacing:.15em;font-size:1.25rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px;width:100%;direction:ltr}
+
+/* ===== ألوان زاهية ===== */
+:root{--bg:#F3F7FF;--surface:#FFFFFF;--sunk:#EAF1FB;--ink:#16213E;--muted:#5B6785;--line:#DCE5F3;--accent:#0BA29A;--accent-ink:#FFFFFF;--accent-soft:#D6F5F1;--mark:#FF9F1C;--good:#16A34A;--good-soft:#DCFCE7;--warn:#E8890C;--warn-soft:#FEF3C7;--bad:#EF4444;--bad-soft:#FEE2E2;--c-math:#2F80ED;--c-math-soft:#E0ECFF;--c-physics:#8B5CF6;--c-physics-soft:#EFE7FF;--c-chemistry:#F97316;--c-chemistry-soft:#FFEDD5;--c-biology:#10B981;--c-biology-soft:#D1FAE5;--on-sc:#FFFFFF;color-scheme:light}
+body{background:linear-gradient(160deg,#E6FBF5 0%,#EEF4FF 45%,#F5EDFF 100%) fixed}
+.lh-win{background:transparent}
+.lh-head{background:linear-gradient(120deg,#00B4A0 0%,#2F80ED 55%,#8B5CF6 100%);border-bottom:0;color:#fff;box-shadow:0 6px 20px rgba(47,128,237,.25)}
+.lh-head .lh-title small{color:rgba(255,255,255,.9)}
+.lh-head .lh-badge{background:rgba(255,255,255,.22);color:#fff}
+.lh-head .btn.quiet{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff}
+.lh-tabs{background:rgba(255,255,255,.88);backdrop-filter:blur(6px)}
+.lh-tab{background:#fff;color:#4B5675}
+.lh-tab[aria-selected="true"]{background:linear-gradient(120deg,#00B4A0,#2F80ED);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(47,128,237,.3)}
+.card,.lh-out,.lh-detail,.lh-map,.qcard,.lh-ctrls,.lh-steps,.lh-lesson{box-shadow:0 4px 16px rgba(30,60,120,.07);border-color:#E3EAF6}
+.kpis .kpi{border-top:4px solid #00B4A0}.kpis .kpi:nth-child(2){border-top-color:#2F80ED}.kpis .kpi:nth-child(3){border-top-color:#8B5CF6}.kpis .kpi:nth-child(4){border-top-color:#F97316}.kpis .kpi:nth-child(5){border-top-color:#10B981}.kpis .kpi:nth-child(6){border-top-color:#EC4899}
+.btn{background:linear-gradient(120deg,#00B4A0,#2F80ED);border-color:transparent;color:#fff}
+.btn.quiet{background:#fff;border-color:#DCE5F3;color:var(--ink)}.btn.ghost{background:#fff;border-color:#0BA29A;color:#0BA29A}
+.lh-gate{background:radial-gradient(circle at 18% 18%,#B8F3E6 0,transparent 42%),radial-gradient(circle at 82% 28%,#C9DCFF 0,transparent 45%),radial-gradient(circle at 50% 92%,#E9D9FF 0,transparent 45%)}
+.lh-gate form{box-shadow:0 20px 50px rgba(47,128,237,.18);border:0}
+.lh-stage{background:radial-gradient(circle at 50% 35%,#FFFFFF,#E3EEFF 78%)}
+.bar i{background:linear-gradient(90deg,#00B4A0,#2F80ED)}
+.lh-chip[aria-pressed="true"]{background:linear-gradient(120deg,#00B4A0,#2F80ED);border-color:transparent;color:#fff}
 </style>
 </head>
 <body>
@@ -170,6 +191,20 @@ function dtAr(x){try{return new Date(x).toLocaleString('ar-SA-u-ca-gregory-nu-la
 let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart','pointermove'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(!L.who||document.visibilityState!=='visible'||Date.now()-lastAct>120000)return;trk(w=>{w.ms=(w.ms||0)+15000;const d=new Date().toLocaleDateString('en-CA');w.days=w.days||{};w.days[d]=(w.days[d]||0)+15000;const ks=Object.keys(w.days).sort();while(ks.length>30)delete w.days[ks.shift()]})},15000);
 
+/* ---------- إرسال تقدم المدرب إلى لوحة الجاهزية (نموذج النتائج) ---------- */
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSekKGcjZs8G51KPPsTOyc7kkkQgbuKnm2f1M8ZnNuH2SFQ6Kw/formResponse';
+const FE={no:'entry.1536513553',name:'entry.2006373233',sec:'entry.1622399860',subj:'entry.378306316',score:'entry.603793379',ans:'entry.487462129'};
+function weekMs(w){let s=0;for(let i=0;i<7;i++){const k=new Date(Date.now()-i*864e5).toLocaleDateString('en-CA');s+=(w.days||{})[k]||0}return s}
+function coachSummary(){const w=work(),ar={};LESSONS.filter(l=>l.subj===L.lock).forEach(l=>{ar[l.id]=[w.ar?.[l.id]?.max||0,l.steps.length]});
+  return{v:1,ms:w.ms||0,wk:weekMs(w),ss:w.sessions||0,q:w.q||0,qc:w.qc||0,sets:w.sets||0,nodes:(w.nodes||[]).length,cards:w.cards||0,ar,last:lastText(w.last)||'',seen:w.lastSeen||Date.now()}}
+let lastSync=0,lastSig='';
+function syncCoach(gap){if(!L.who)return;const now=Date.now();if(now-lastSync<gap)return;const s=coachSummary(),sig=JSON.stringify(Object.assign({},s,{seen:0}));if(sig===lastSig&&gap>0)return;lastSync=now;lastSig=sig;
+  const p=new URLSearchParams();p.set(FE.no,'coach-'+L.slot);p.set(FE.name,L.who);p.set(FE.sec,'مدرب');p.set(FE.subj,L.lock);p.set(FE.score,String(Math.round(s.ms/60000)));p.set(FE.ans,JSON.stringify(s));
+  try{fetch(FORM_URL,{method:'POST',mode:'no-cors',body:p,keepalive:true}).catch(()=>{})}catch(_){}}
+setInterval(()=>syncCoach(300000),60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncCoach(60000)});
+addEventListener('pagehide',()=>syncCoach(60000));
+
 /* ---------- الإطار ---------- */
 const TABS=[['work','إنجازي','📊'],['explain','المفاهيم','💡'],['maps','خرائط المفاهيم','🧭'],['practice','تدريبات مساعدة','✍️'],['ar','دروس الواقع المعزز','🥽']];
 const TABN={explain:'المفاهيم',maps:'خرائط المفاهيم',practice:'التدريبات',ar:'دروس الواقع المعزز'};
@@ -181,8 +216,8 @@ function draw(){if(!L.lock)return drawGate();const keep=L._last===L.tab?(win.que
     h('nav',{class:'lh-tabs',role:'tablist'},TABS.map(([k,t,ic])=>h('button',{class:'lh-tab',type:'button',role:'tab','aria-selected':L.tab===k?'true':'false',onclick:()=>{if(L.tab!==k){L.tab=k;draw()}}},h('span',null,ic),t))),body);
   body.scrollTop=keep}
 function unlock(e){L.lock=e.s;L.subj=e.s;L.slot=e.n;L.who=e.name;L.w=null;L.tab='work';L.pr.set=null;L.pr.cards=null;L.ar.lesson=null;L.map={idx:0,sel:null};L.q='';
-  trk(w=>{const n=Date.now();w.sessions=(w.sessions||0)+1;w.first=w.first||n;w.prev=w.lastSeen||null;w.lastSeen=n})}
-function logout(){try{localStorage.removeItem(CSK)}catch(_){}stopAR();L.lock=null;L.who=null;L.slot=null;draw()}
+  trk(w=>{const n=Date.now();w.sessions=(w.sessions||0)+1;w.first=w.first||n;w.prev=w.lastSeen||null;w.lastSeen=n});setTimeout(()=>syncCoach(0),4000)}
+function logout(){syncCoach(0);try{localStorage.removeItem(CSK)}catch(_){}stopAR();L.lock=null;L.who=null;L.slot=null;draw()}
 function drawGate(){stopAR();
   const inp=h('input',{id:'code',autocomplete:'off',inputmode:'numeric',maxlength:'6',placeholder:'••••••','aria-label':'رمز الدخول'});
   const msg=h('p',{class:'small muted',role:'status'}),btn=h('button',{class:'btn big',type:'submit'},'دخول');
